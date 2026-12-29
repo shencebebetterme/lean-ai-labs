@@ -1,6 +1,6 @@
 # MiniFloat · Add half a unit a hundred times
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniFloat)
 
 Start at 2. Will one hundred increments of 0.5 move the accumulator even once?
 

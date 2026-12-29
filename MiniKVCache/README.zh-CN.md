@@ -1,6 +1,6 @@
 # MiniKVCache · 同一页，两个所有者
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniKVCache/zh)
 
 两条请求共享 [10, 11]。请求零把 11 改为 99，只有它自己应该看见变化。
 
@@ -8,6 +8,8 @@
 lake build MiniKVCache
 lake env lean --run MiniKVCache/Demo.lean --zh
 ```
+
+离线实验使用三个所有者、三个页面，写入值为 77。把备用页从 1 改为 2，试试第三位所有者如何影响能否写入。
 
 ## 跟着页表走
 

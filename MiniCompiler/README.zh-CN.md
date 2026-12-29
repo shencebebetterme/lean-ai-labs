@@ -1,6 +1,6 @@
 # MiniCompiler · 漏掉的修正量
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniCompiler/zh)
 
 把 −3 除以二，朝零截断得到 −1，算术右移得到 −2。编译器需要先判断两种操作什么时候一致。
 

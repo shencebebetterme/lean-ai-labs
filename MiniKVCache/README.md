@@ -1,6 +1,6 @@
 # MiniKVCache · Two owners of one page
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniKVCache)
 
 Two requests share [10, 11]. Request zero replaces 11 with 99. Exactly one request should observe the change.
 
@@ -8,6 +8,8 @@ Two requests share [10, 11]. Request zero replaces 11 with 99. Exactly one reque
 lake build MiniKVCache
 lake env lean --run MiniKVCache/Demo.lean
 ```
+
+The offline lab uses three owners, three pages and a write of 77. Switch the spare from 1 to 2 to see the effect of the third owner.
 
 ## Follow the page table
 

@@ -1,0 +1,127 @@
+:root {
+  --ink: #14213a; --sub: #485971; --faint: #697795; --line: #d6e0f0;
+  --blue: #1355c6; --light: #e5eeff; --teal: #086b57; --mint: #dcf5ec;
+  --rust: #b4370c; --peach: #ffebdf; --paper: #f6f8fc;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink); background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+button, select, input { font: inherit; color: inherit; accent-color: var(--blue); cursor: pointer }
+button { background: transparent; border: none; padding: .3rem; color: var(--blue) }
+a { color: var(--blue); text-decoration: none }
+a:hover, button:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+header {
+  display: flex; justify-content: space-between; align-items: center; padding: 17px max(4vw, (100vw - 1280px) / 2);
+  border-bottom: 1px solid var(--line); background: #fff;
+}
+.identity, .toolbar, .row, footer { display: flex; align-items: center }
+.identity { font-size: 19px; font-weight: 720; letter-spacing: -.6px; gap: 12px }
+.identity b { color: var(--blue) }
+.toolbar { font: 13px var(--mono); color: var(--sub); gap: 22px }
+#language { font: 600 14px system-ui; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 13px }
+.shell { max-width: 1340px; display: grid; grid-template-columns: 215px minmax(0, 1fr); margin: auto; padding: 38px 30px; gap: 42px }
+aside { margin-top: 5px }
+.eyebrow { color: var(--blue); font: 600 13px var(--mono); letter-spacing: .08em; text-transform: uppercase }
+#contents { margin: 0 12px 20px; color: var(--sub) }
+#lessons { display: grid; gap: 4px }
+#lessons a {
+  border-radius: 10px; color: var(--sub); font-size: 15px; font-weight: 550;
+  display: flex; align-items: center; padding: 15px 11px; gap: 13px;
+}
+#lessons a span { font: 13px var(--mono); color: var(--faint) }
+#lessons a:hover { background: #fff; text-decoration: none }
+#lessons a[aria-current] { background: var(--ink); color: white }
+#lessons a[aria-current] span { color: #b6d4ff }
+#scope { border-top: 1px solid var(--line); color: var(--sub); margin-top: 25px; padding: 20px 12px; font-size: 13px; line-height: 1.6 }
+.compact { display: none }
+main, .settings, .output, #figure { min-width: 0 }
+h1 { font-size: clamp(30px, 3.1vw, 42px); letter-spacing: -.035em; font-weight: 700; line-height: 1.16; margin: 12px 0 25px; max-width: 900px; text-wrap: balance }
+h2 { font-size: 16px; margin: 0; font-weight: 680 }
+.bench { display: grid; grid-template-columns: 220px minmax(0,1fr); border: 1px solid var(--line); border-radius: 16px; background: white; overflow: hidden; box-shadow: 0 3px 10px #1c335006 }
+.settings { padding: 23px 20px; border-right: 1px solid var(--line); background: #fbfcfe }
+.row, footer { justify-content: space-between; gap: 12px }
+#reset { font-weight: 600; font-size: 14px }
+.controls { display: grid; gap: 21px; margin: 24px 0 0; font-size: 14px }
+.controls label { min-width: 0; display: block; font-weight: 550; color: var(--sub) }
+.controls input[type=range] { display: block; width: 100%; height: 22px; margin: 8px 0 0 }
+output, .mono, code, td { font-family: var(--mono) }
+output { text-align: center; color: var(--blue); background: var(--light); border-radius: 6px; padding: 5px 7px; min-width: 30px }
+select { width: 100%; background: #fff; border: 1px solid #becae0; border-radius: 8px; padding: 8px 6px; display: block; margin-top: 7px }
+.output { display: flex; flex-direction: column; padding: 26px; gap: 18px }
+#figure { display: flex; flex-direction: column; justify-content: center; gap: 16px; flex: 1 }
+#summary { border-top: 1px solid var(--line); padding-top: 16px; font-size: 16px; line-height: 1.55 }
+#summary b { display: inline; font-weight: 720 }
+.good { color: var(--teal) }
+.bad { color: var(--rust) }
+.caption { color: var(--sub); margin: 0; font-size: 14px; line-height: 1.5 }
+.legend { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 14px; color: var(--sub); margin-bottom: 8px }
+.legend strong { color: var(--ink); font: bold 17px var(--mono) }
+.bits { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px }
+.bits span { display: grid; text-align: center; gap: 5px }
+.bits small { font: 12px var(--mono); color: var(--sub) }
+.bits b { display: block; padding: 12px 0; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font: 600 21px var(--mono); color: var(--sub) }
+.bits b.on { background: var(--light); color: var(--blue) }
+.bits b.selected { color: white; background: var(--ink); border-color: var(--ink) }
+.bits b.selected.on { background: var(--blue); border-color: var(--blue) }
+.figtitle { font-size: 16px; font-weight: 650; margin-bottom: 2px }
+.chips { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px }
+.chip { font-size: 13px; line-height: 1.4; color: var(--sub); padding: 13px 10px; border-radius: 9px; background: var(--paper); text-align: center }
+.chip b { display: block; font: 600 21px var(--mono); margin-top: 8px; overflow-wrap: anywhere }
+.chip.bad, td.bad { background: var(--peach); color: var(--rust) }
+.chip.good, td.good { background: var(--mint); color: var(--teal) }
+.table { overflow: auto; border: 1px solid var(--line); border-radius: 10px }
+table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { padding: 11px 10px; white-space: nowrap; border-bottom: 1px solid var(--line) }
+th { background: var(--paper); font-size: 13px; color: var(--sub); font-weight: 600 }
+tbody th { text-align: left; background: none }
+tbody tr:last-of-type > * { border: none }
+td.focus { background: var(--light); font-weight: 700; color: var(--blue) }
+.chart { width: 100%; display: block; min-height: 70px }
+.bars { display: grid; grid-template-columns: minmax(80px, 1fr) 3fr 55px; align-items: center; gap: 13px; font-size: 14px }
+.track { background: var(--paper); border: 1px solid var(--line); height: 24px; position: relative; border-radius: 5px }
+.track::after { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--ink); content: "" }
+.track i { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: var(--blue) }
+.track i.negative { background: var(--rust) }
+.ring { display: grid; grid-template-columns: minmax(125px, 1fr) minmax(180px, 1fr); gap: 12px; align-items: center }
+.ring svg { display: block; width: 100%; max-height: 270px }
+.ring th, .ring td { padding: 6px }
+article { display: grid; grid-template-columns: 1fr auto; gap: 30px; padding: 23px 0; border-bottom: 1px solid var(--line) }
+article p { max-width: 720px; color: var(--sub); font-size: 15px; margin: 7px 0 0; line-height: 1.55 }
+.resources { font-size: 14px; font-weight: 600; display: grid; align-content: center; gap: 9px }
+footer { padding-top: 16px; font-size: 14px }
+code { font-size: 13px; line-height: 1.5; color: var(--sub); overflow-wrap: anywhere }
+@media (max-width: 1070px) {
+  .shell { display: block; padding: 20px 3.5vw }
+  .compact { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600 }
+  .compact select { margin: 0; width: auto; color: var(--blue) }
+  #scope, #lessons, #contents { display: none }
+  aside { margin: 0 0 23px }
+}
+@media (max-width: 760px) {
+  .identity { gap: 8px; font-size: 16px }
+  #version { display: none }
+  .bench { display: block }
+  .settings { padding: 14px 15px; border: none; border-bottom: 1px solid var(--line) }
+  .controls { margin-top: 9px; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); font-size: 13px }
+  .output { padding: 17px 14px; gap: 14px }
+  .bits { gap: 3px }
+  .bits b { font-size: 17px; padding: 9px 0 }
+  .legend strong { font-size: 14px }
+  .chip { font-size: 12px; padding: 10px 5px }
+  .chip b { font-size: 17px }
+  .bars { gap: 9px; grid-template-columns: minmax(66px,1fr) 2fr 54px; font-size: 12px }
+  h1 { font-size: 26px; text-wrap: pretty; margin-bottom: 16px }
+  article { display: block }
+  .resources { display: flex; flex-wrap: wrap; margin-top: 13px; gap: 20px }
+  footer { flex-wrap: wrap }
+}
+@media (max-width: 520px) {
+  #language { font-size: 13px; padding: 5px 9px }
+  #summary { font-size: 14px }
+  th, td { padding: 8px 6px; font-size: 12px }
+  .ring { display: block }
+  .ring svg { max-height: 190px }
+}

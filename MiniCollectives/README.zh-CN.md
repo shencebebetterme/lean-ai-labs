@@ -1,6 +1,6 @@
 # MiniCollectives · 四个节点，两个环
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniCollectives/zh)
 
 四个节点各持有 1、2、4、8。经过三轮，所有节点都应得到 15。把邻居步长改为二，没有任何节点得到 15。
 

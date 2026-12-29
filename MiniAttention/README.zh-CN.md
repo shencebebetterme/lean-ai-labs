@@ -1,6 +1,6 @@
 # MiniAttention · 合并局部归一化结果
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniAttention/zh)
 
 两个有效词元的分数为 0、2，标量值为 4、−2。权重取 2⁰ 和 2²，加权平均明显为负。为什么直接合并两个分块的实现却得到了正值？
 
@@ -8,6 +8,8 @@
 lake build MiniAttention
 lake env lean --run MiniAttention/Demo.lean --zh
 ```
+
+离线实验允许分数取到 6，所以设置 `cap = 6`。上例中，分子和分母都放大到原来的 16 倍。检查两种方法各自的均值是否保持不变。
 
 ## 先统一单位
 

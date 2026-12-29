@@ -1,6 +1,6 @@
 # MiniAutodiff · One variable, three contributions
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniAutodiff)
 
 Backpropagate from a scalar loss `x*x+x` at x = 3 with seed 1. How can an implementation visit every leaf and still return 1 for the gradient?
 
@@ -8,6 +8,8 @@ Backpropagate from a scalar loss `x*x+x` at x = 3 with seed 1. How can an implem
 lake build MiniAutodiff
 lake env lean --run MiniAutodiff/Demo.lean
 ```
+
+The offline lab also evaluates `xy + x²y`. Vary y while holding x fixed. Which partial derivative changes, and how does a seed of −3 affect the x entry of a buffer initially set to 5?
 
 ## Inspect the backward pass
 

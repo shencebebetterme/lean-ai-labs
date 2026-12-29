@@ -1,6 +1,6 @@
 # MiniAttention · Merging two normalized chunks
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniAttention)
 
 Two live tokens have scores 0, 2 and scalar values 4, −2. Use weights 2⁰ and 2². Their weighted average is negative. Why does the naive blocked code predict a positive result?
 
@@ -8,6 +8,8 @@ Two live tokens have scores 0, 2 and scalar values 4, −2. Use weights 2⁰ and
 lake build MiniAttention
 lake env lean --run MiniAttention/Demo.lean
 ```
+
+The offline lab permits scores up to 6. It uses `cap = 6`, multiplying both columns of stored sums in this example by 16. Check that both means stay unchanged.
 
 ## Align the units
 

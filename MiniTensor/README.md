@@ -1,6 +1,6 @@
 # MiniTensor · Two valid shapes, opposite decisions
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniTensor)
 
 For the query [1, 0] and two keys [2, 5] and [−3, 4], which key wins? Try the query in the demo.
 

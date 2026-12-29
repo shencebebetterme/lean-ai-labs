@@ -1,6 +1,6 @@
 # MiniCollectives · Four ranks, two rings
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniCollectives)
 
 Give four ranks the integers 1, 2, 4 and 8. After three rounds, every rank must report 15. Change the neighbor stride to two. Now no rank reports 15.
 
@@ -11,7 +11,7 @@ lake env lean --run MiniCollectives/Demo.lean
 
 ## Trace rank zero
 
-An [all-reduce](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html#allreduce) returns a common reduction to every participant. In this scalar algorithm each rank keeps a local total and forwards one incoming token per round. The origin of the next token, not the origin of the total, advances around the ring.
+An [all-reduce](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html#allreduce) returns a common reduction to every participant. In this scalar algorithm each rank keeps a local total and forwards one incoming token per round. The token advances around the ring while the total stays with the rank.
 
 | Round | Stride one token | Total | Stride two token | Total |
 |---:|---:|---:|---:|---:|

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+  <title>Lean Factory Academy</title>
+  <style>@@STYLES@@</style>
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
+        <path fill="#e55328" d="M12 12h10v10H12z"/>
+      </svg>
+      <span>Lean Factory <b>Academy</b></span>
+    </div>
+    <div class="toolbar"><span id="version">LEAN 4.35.0</span><button id="language" type="button"></button></div>
+  </header>
+  <div class="shell">
+    <aside>
+      <div class="eyebrow" id="contents"></div>
+      <nav id="lessons"></nav>
+      <label class="compact"><span id="choose"></span><select id="mobile-picker"></select></label>
+      <div id="scope"></div>
+    </aside>
+    <main>
+      <div class="eyebrow" id="position"></div>
+      <h1 id="question"></h1>
+      <section class="bench">
+        <div class="settings">
+          <div class="row"><h2 id="parameters"></h2><button id="reset" type="button"></button></div>
+          <div class="controls" id="inputs"></div>
+        </div>
+        <div class="output">
+          <div id="figure"></div>
+          <div id="summary" aria-live="polite"></div>
+        </div>
+      </section>
+      <article>
+        <div><h2 id="proof-label"></h2><p id="scope-note"></p></div>
+        <div class="resources">
+          <a id="proof"></a>
+          <a id="guide"></a>
+        </div>
+      </article>
+      <footer>
+        <code id="command"></code>
+        <a id="next"></a>
+      </footer>
+    </main>
+  </div>
+  <noscript>Enable JavaScript to inspect the recorded samples, or run lake exe academy.</noscript>
+  <script type="application/json" id="evidence">@@SAMPLES@@</script>
+  <script>@@SCRIPT@@</script>
+</body>
+</html>

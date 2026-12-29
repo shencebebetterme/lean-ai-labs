@@ -1,6 +1,6 @@
 # MiniAutodiff · 一个变量，三份贡献
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniAutodiff/zh)
 
 对标量损失 `x*x+x` 反向传播，取 x = 3，初始种子为 1。即使每个叶节点都访问到了，为什么计算出的梯度可能只有 1？
 
@@ -8,6 +8,8 @@
 lake build MiniAutodiff
 lake env lean --run MiniAutodiff/Demo.lean --zh
 ```
+
+离线实验还计算 `xy + x²y`。固定 x，改变 y，哪一项偏导数会变化？把种子设为 −3 时，初值为 5 的 x 梯度怎样更新？
 
 ## 追踪反向传播
 

@@ -1,6 +1,6 @@
 # MiniTensor · 两个合法形状，两个相反决定
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniTensor/zh)
 
 查询向量为 [1, 0]，两个键为 [2, 5] 和 [−3, 4]。谁的点积更大？先在仓库根目录执行示例。
 

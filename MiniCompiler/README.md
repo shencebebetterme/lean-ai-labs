@@ -1,6 +1,6 @@
 # MiniCompiler · The missing bias
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniCompiler)
 
 Consider signed division by two on −3. Truncation toward zero gives −1. The arithmetic right shift gives −2. A compiler needs to know when these two operations agree.
 

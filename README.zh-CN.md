@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**先动手。** 在本地浏览器中打开 [index.html](index.html)，切换至中文，就能自选输入重放八组实验。试着把 GPU 实验的行列固定在 (1, 0)，测试位从 2 改到 0，检查哪处地址错位突然看不见了。页面使用预先记录的 Lean 求值结果，无需联网或安装其他工具。
+
 **512 个地址中有 504 个错位，为什么一次测试还能全过？** 按普通行优先顺序写入，再按 GPU 分块布局读取，只要所有位置都存同一个数，错排就看不出来。给每个地址贴上九位二进制标签，分九次读取，就能恢复全部来源。只用两种测试值、预先固定输入、要求能分辨任意固定读址映射时，九次也是下界。可以先读[构造](MiniGPU/Tile.lean)和[计数证明](MiniGPU/LowerBound.lean)。
 
 这里有八个可单独使用的 Lean 4 小项目。每课都用一个可运行的错误例子引出一般定理，并附练习和经过 Lean 检查的解答。安装 Lean 4.35.0 后即可离线运行，无需 GPU、数值软件包或模型权重。
@@ -47,5 +49,7 @@ lake env lean --run MiniTensor/Demo.lean --zh
 除 Lean 工具链外，完整检查还需要 Bash 和 Python 3.10 以上。脚本将构建警告视为错误，执行[公理审计](tests/Audit.lean)，用 `leanchecker` 重放库及命令行模块，逐个运行八个入口，并用 [Python 标准库独立重算 2,647 行样本](tests/reference.py)。定理依赖只允许 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 两种 JSON 输出都是数组，每课占一个元素。单课命令输出长度为一的数组。`--samples` 还会列出字段名及整行整数。用 `lake exe academy --help` 查看课程清单。
+
+[离线实验页](index.html)用 [JavaScript](web/lab.js) 展示样本，滑块选择已记录的输入。浏览器不会运行证明检查器。修改样本定义或 `web/` 后，运行 `lake build && python3 scripts/render.py` 重新生成页面。常规检查会对照最新求值结果复核页面。要额外运行[浏览器测试](tests/browser.py)，请在安装了 Python Playwright 的环境中执行 `CHROME_BIN=/path/to/chromium python3 tests/browser.py`。
 
 每个定理都有明确的模型范围，例如有限视图、整数、精确二进制有理权重或顺序存储。本项目不运行厂商 GPU 内核，不验证完整编译产物，也不对执行速度和并发事务作保证。

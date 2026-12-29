@@ -1,6 +1,6 @@
 # MiniGPU · 找到读错的缩放因子
 
-[全部课程](../README.zh-CN.md) · [English](README.md)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniGPU/zh)
 
 512 个位置里有 **504 个地址错位**，为什么测试还能通过？请在仓库根目录运行。
 

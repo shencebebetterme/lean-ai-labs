@@ -1,6 +1,6 @@
 # MiniGPU · Find a wrong scale address
 
-[All lessons](../README.md) · [中文](README.zh-CN.md)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniGPU)
 
 What if a 512-cell test misses **504** misplaced scale factors? Run this from the package root.
 
