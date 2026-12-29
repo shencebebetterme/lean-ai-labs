@@ -4,7 +4,7 @@
 
 **Can 504 wrong addresses pass a 512-cell test?** A constant test tile cannot distinguish any two fixed address maps. With ordinary row-major writes and a tiled reader, 504 out of 512 addresses disagree. Nine binary patterns identify every read, and no smaller fixed suite of binary patterns can do that for arbitrary maps. Start with [the construction](MiniGPU/Tile.lean) and [the lower bound](MiniGPU/LowerBound.lean).
 
-Eight independent Lean 4 libraries pair a general theorem with a small executable failure. Their proof modules import only the standard library distributed with Lean. Each runs offline once Lean 4.35.0 is installed. No accelerator, numerical package or model download is required.
+Eight independent Lean 4 libraries pair a general theorem with a small executable failure. Each chapter includes a guided exercise and a checked solution. Their proof modules import only the standard library distributed with Lean. Each runs offline once Lean 4.35.0 is installed. No accelerator, numerical package or model download is required.
 
 ## Run
 
@@ -29,14 +29,14 @@ lake env lean --run MiniTensor/Demo.lean
 
 | Library | Failure to explain | Main proof |
 |---|---|---|
-| MiniGPU | 504 displaced scale addresses evade a constant input | [Nine two-value tests suffice](MiniGPU/Tile.lean) |
-| MiniTensor | A valid 2 × 2 multiply selects the opposite key | [Exact condition for a silent axis swap](MiniTensor/AttentionScore.lean) |
-| MiniFloat | Starting at 2, adding 0.5 twice still gives 2 | [Nearest-even rounding over the E2M1 magnitude grid](MiniFloat/E2M1.lean) |
-| MiniAttention | Combining two chunks turns −4/5 into +1 | [Exact rescaling over arbitrary reduction trees](MiniAttention/Online.lean) |
-| MiniCompiler | Replacing division by a shift turns −1 into −2 | [Correct lowering under checked sign and parity assumptions](MiniCompiler/Half.lean) |
-| MiniCollectives | Stride two counts half the ranks twice | [Ring all-reduce for every positive rank count](MiniCollectives/Ring.lean) |
-| MiniAutodiff | A reused input receives a gradient of 1 instead of 7 | [Reverse accumulation and the exact linear term](MiniAutodiff/Reverse.lean) |
-| MiniKVCache | One request changes another request’s cached value | [Copy-on-write refinement for every accepted history](MiniKVCache/Pages.lean) |
+| [MiniGPU](MiniGPU/README.md) | 504 displaced scale addresses evade a constant input | [Nine two-value tests suffice](MiniGPU/Tile.lean) |
+| [MiniTensor](MiniTensor/README.md) | A valid 2 × 2 multiply selects the opposite key | [Exact condition for a silent axis swap](MiniTensor/AttentionScore.lean) |
+| [MiniFloat](MiniFloat/README.md) | Starting at 2, adding 0.5 twice still gives 2 | [Nearest-even rounding over the E2M1 magnitude grid](MiniFloat/E2M1.lean) |
+| [MiniAttention](MiniAttention/README.md) | Combining two chunks turns −4/5 into +1 | [Exact rescaling over arbitrary reduction trees](MiniAttention/Online.lean) |
+| [MiniCompiler](MiniCompiler/README.md) | Replacing division by a shift turns −1 into −2 | [Correct lowering under checked sign and parity assumptions](MiniCompiler/Half.lean) |
+| [MiniCollectives](MiniCollectives/README.md) | Stride two counts half the ranks twice | [Ring all-reduce for every positive rank count](MiniCollectives/Ring.lean) |
+| [MiniAutodiff](MiniAutodiff/README.md) | A reused input receives a gradient of 1 instead of 7 | [Reverse accumulation and the exact linear term](MiniAutodiff/Reverse.lean) |
+| [MiniKVCache](MiniKVCache/README.md) | One request changes another request’s cached value | [Copy-on-write refinement for every accepted history](MiniKVCache/Pages.lean) |
 
 ## Check the evidence
 

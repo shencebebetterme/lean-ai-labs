@@ -4,7 +4,7 @@
 
 **512 个地址中有 504 个错位，为什么一次测试还能全过？** 按普通行优先顺序写入，再按 GPU 分块布局读取，只要所有位置都存同一个数，错排就看不出来。给每个地址贴上九位二进制标签，分九次读取，就能恢复全部来源。只用两种测试值、预先固定输入、要求能分辨任意固定读址映射时，九次也是下界。可以先读[构造](MiniGPU/Tile.lean)和[计数证明](MiniGPU/LowerBound.lean)。
 
-这里有八个可单独使用的 Lean 4 小项目。每课都用一个可运行的错误例子引出一般定理。安装 Lean 4.35.0 后即可离线运行，无需 GPU、数值软件包或模型权重。
+这里有八个可单独使用的 Lean 4 小项目。每课都用一个可运行的错误例子引出一般定理，并附练习和经过 Lean 检查的解答。安装 Lean 4.35.0 后即可离线运行，无需 GPU、数值软件包或模型权重。
 
 ## 运行
 
@@ -29,14 +29,14 @@ lake env lean --run MiniTensor/Demo.lean --zh
 
 | 项目 | 现象 | 一般结论 |
 |---|---|---|
-| MiniGPU | 504 个地址错位仍通过常数测试 | [九组二值测试足以识别每个地址](MiniGPU/Tile.lean) |
-| MiniTensor | 形状正确的 2 × 2 矩阵乘法选错了键 | [所有查询都发现不了转置错误的充要条件](MiniTensor/AttentionScore.lean) |
-| MiniFloat | 2 连加两次 0.5 仍得 2 | [E2M1 数值网格上的最近偶数舍入](MiniFloat/E2M1.lean) |
-| MiniAttention | 两个分块合并后，−4/5 变成 +1 | [任意二叉归约树上的精确尺度对齐](MiniAttention/Online.lean) |
-| MiniCompiler | 把除法替换为右移后，−1 变成 −2 | [按非负性与奇偶性生成正确的目标代码](MiniCompiler/Half.lean) |
-| MiniCollectives | 步长二让一半节点被重复计数 | [任意正数个节点的环形全归约](MiniCollectives/Ring.lean) |
-| MiniAutodiff | 输入被复用，梯度从 7 变成 1 | [反向累加结果等于精确的一次项系数](MiniAutodiff/Reverse.lean) |
-| MiniKVCache | 一个请求改写了另一个请求的缓存 | [任意通过检查的写入序列保持逻辑语义](MiniKVCache/Pages.lean) |
+| [MiniGPU](MiniGPU/README.zh-CN.md) | 504 个地址错位仍通过常数测试 | [九组二值测试足以识别每个地址](MiniGPU/Tile.lean) |
+| [MiniTensor](MiniTensor/README.zh-CN.md) | 形状正确的 2 × 2 矩阵乘法选错了键 | [所有查询都发现不了转置错误的充要条件](MiniTensor/AttentionScore.lean) |
+| [MiniFloat](MiniFloat/README.zh-CN.md) | 2 连加两次 0.5 仍得 2 | [E2M1 数值网格上的最近偶数舍入](MiniFloat/E2M1.lean) |
+| [MiniAttention](MiniAttention/README.zh-CN.md) | 两个分块合并后，−4/5 变成 +1 | [任意二叉归约树上的精确尺度对齐](MiniAttention/Online.lean) |
+| [MiniCompiler](MiniCompiler/README.zh-CN.md) | 把除法替换为右移后，−1 变成 −2 | [按非负性与奇偶性生成正确的目标代码](MiniCompiler/Half.lean) |
+| [MiniCollectives](MiniCollectives/README.zh-CN.md) | 步长二让一半节点被重复计数 | [任意正数个节点的环形全归约](MiniCollectives/Ring.lean) |
+| [MiniAutodiff](MiniAutodiff/README.zh-CN.md) | 输入被复用，梯度从 7 变成 1 | [反向累加结果等于精确的一次项系数](MiniAutodiff/Reverse.lean) |
+| [MiniKVCache](MiniKVCache/README.zh-CN.md) | 一个请求改写了另一个请求的缓存 | [任意通过检查的写入序列保持逻辑语义](MiniKVCache/Pages.lean) |
 
 ## 复核
 
