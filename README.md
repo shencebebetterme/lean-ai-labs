@@ -1,12 +1,10 @@
 # Lean AI Labs
 
-[中文导读](README.zh-CN.md) · [Lean Portfolio](https://github.com/shencebebetterme/lean-portfolio)
+[中文导读](README.zh-CN.md) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory)
 
-**Explore first.** Open [index.html](index.html) locally to try all eight experiments in a browser. In the GPU experiment, keep row 1 and column 0 fixed and move from bit 2 to bit 0. Which address disagreement disappears from view? The page reads recorded Lean results and runs offline without installing any tools.
+Eight Lean 4 labs connect CPU observations to proofs about tensor indexing, numerical formats, automatic differentiation, compilation, communication, attention and caching. Each lab includes an executable counterexample, an exercise and a checked solution. The proof modules use only the Lean 4.35.0 standard library and run offline.
 
-**Can 504 wrong addresses pass a 512-cell test?** A constant test tile cannot distinguish any two fixed address maps. With ordinary row-major writes and a tiled reader, 504 out of 512 addresses disagree. Nine binary patterns identify every read, and no smaller fixed suite of binary patterns can do that for arbitrary maps. Start with [the construction](MiniGPU/Tile.lean) and [the lower bound](MiniGPU/LowerBound.lean).
-
-Eight independent Lean 4 libraries pair a general theorem with a small executable failure. Each chapter includes a guided exercise and a checked solution. Their proof modules import only the standard library distributed with Lean. Each runs offline once Lean 4.35.0 is installed. No accelerator, numerical package or model download is required.
+[Replay a proof](https://github.com/shencebebetterme/LeanFactory/blob/main/PROJECTS.md#lean-ai-labs)
 
 ## Run
 
@@ -39,6 +37,12 @@ lake env lean --run MiniTensor/Demo.lean
 | [MiniCollectives](MiniCollectives/README.md) | Stride two counts half the ranks twice | [Ring all-reduce for every positive rank count](MiniCollectives/Ring.lean) |
 | [MiniAutodiff](MiniAutodiff/README.md) | An overwrite drops the gradient of a reused input from 7 to 1 | [Reverse accumulation and the exact linear term](MiniAutodiff/Reverse.lean) |
 | [MiniKVCache](MiniKVCache/README.md) | One request changes another request’s cached value | [Copy-on-write refinement for every accepted history](MiniKVCache/Pages.lean) |
+
+## Identify a tiled read address
+
+**Explore first.** Open [index.html](index.html) locally to try all eight experiments in a browser. In the GPU experiment, keep row 1 and column 0 fixed and move from bit 2 to bit 0. Which address disagreement disappears from view? The page reads recorded Lean results and runs offline without installing any tools.
+
+**Can 504 wrong addresses pass a 512-cell test?** A constant test tile cannot distinguish any two fixed address maps. With ordinary row-major writes and a tiled reader, 504 out of 512 addresses disagree. Nine binary patterns identify every read, and no smaller fixed suite of binary patterns can do that for arbitrary maps. Start with [the construction](MiniGPU/Tile.lean) and [the lower bound](MiniGPU/LowerBound.lean).
 
 ## Replay the other seven CPU experiments
 

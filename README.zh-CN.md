@@ -1,12 +1,10 @@
 # Lean AI Labs · AI 系统实验室
 
-[English](README.md) · [Lean 项目目录](https://github.com/shencebebetterme/lean-portfolio/blob/main/README.zh-CN.md)
+[English](README.md) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory/blob/main/README.zh-CN.md)
 
-**先动手。** 在本地浏览器中打开 [index.html](index.html)，切换至中文，就能自选输入重放八组实验。试着把 GPU 实验的行列固定在 (1, 0)，测试位从 2 改到 0，检查哪处地址错位突然看不见了。页面使用预先记录的 Lean 求值结果，无需联网或安装其他工具。
+八个 Lean 4 实验把 CPU 实测记录与形式化证明联系起来，涵盖张量寻址、数值格式、自动微分、编译、通信、注意力和缓存。每个实验都提供可执行反例、练习和经过核验的解答。证明模块只依赖 Lean 4.35.0 标准库，可离线运行。
 
-**512 个地址中有 504 个错位，为什么一次测试还能全过？** 按普通行优先顺序写入，再按 GPU 分块布局读取，只要所有位置都存同一个数，错排就看不出来。给每个地址贴上九位二进制标签，分九次读取，就能恢复全部来源。只用两种测试值、预先固定输入、要求能分辨任意固定读址映射时，九次也是下界。可以先读[构造](MiniGPU/Tile.lean)和[计数证明](MiniGPU/LowerBound.lean)。
-
-这里有八个可单独使用的 Lean 4 小项目。每课都用一个可运行的错误例子引出一般定理，并附练习和经过 Lean 检查的解答。安装 Lean 4.35.0 后即可离线运行，无需 GPU、数值软件包或模型权重。
+[复验命令与证明](https://github.com/shencebebetterme/LeanFactory/blob/main/PROJECTS.md#lean-ai-labs)
 
 ## 运行
 
@@ -39,6 +37,12 @@ lake env lean --run MiniTensor/Demo.lean --zh
 | [MiniCollectives](MiniCollectives/README.zh-CN.md) | 步长二让一半节点被重复计数 | [任意正数个节点的环形全归约](MiniCollectives/Ring.lean) |
 | [MiniAutodiff](MiniAutodiff/README.zh-CN.md) | 输入被复用，梯度从 7 变成 1 | [反向累加结果等于精确的一次项系数](MiniAutodiff/Reverse.lean) |
 | [MiniKVCache](MiniKVCache/README.zh-CN.md) | 一个请求改写了另一个请求的缓存 | [任意通过检查的写入序列保持逻辑语义](MiniKVCache/Pages.lean) |
+
+## 识别分块读取地址
+
+**先动手。** 在本地浏览器中打开 [index.html](index.html)，切换至中文，就能自选输入重放八组实验。试着把 GPU 实验的行列固定在 (1, 0)，测试位从 2 改到 0，检查哪处地址错位突然看不见了。页面使用预先记录的 Lean 求值结果，无需联网或安装其他工具。
+
+**512 个地址中有 504 个错位，为什么一次测试还能全过？** 按普通行优先顺序写入，再按 GPU 分块布局读取，只要所有位置都存同一个数，错排就看不出来。给每个地址贴上九位二进制标签，分九次读取，就能恢复全部来源。只用两种测试值、预先固定输入、要求能分辨任意固定读址映射时，九次也是下界。可以先读[构造](MiniGPU/Tile.lean)和[计数证明](MiniGPU/LowerBound.lean)。
 
 ## 复验另外七组 CPU 实验
 
