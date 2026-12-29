@@ -1,6 +1,6 @@
 # Lean AI Labs
 
-[中文导读](README.zh-CN.md)
+[中文导读](README.zh-CN.md) · [Lean Portfolio](https://github.com/shencebebetterme/lean-portfolio)
 
 **Explore first.** Open [index.html](index.html) locally to try all eight experiments in a browser. In the GPU experiment, keep row 1 and column 0 fixed and move from bit 2 to bit 0. Which address disagreement disappears from view? The page reads recorded Lean results and runs offline without installing any tools.
 

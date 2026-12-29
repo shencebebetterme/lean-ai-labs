@@ -1,6 +1,6 @@
-# Lean AI Labs
+# Lean AI Labs · AI 系统实验室
 
-[English](README.md)
+[English](README.md) · [Lean 项目目录](https://github.com/shencebebetterme/lean-portfolio/blob/main/README.zh-CN.md)
 
 **先动手。** 在本地浏览器中打开 [index.html](index.html)，切换至中文，就能自选输入重放八组实验。试着把 GPU 实验的行列固定在 (1, 0)，测试位从 2 改到 0，检查哪处地址错位突然看不见了。页面使用预先记录的 Lean 求值结果，无需联网或安装其他工具。
 
