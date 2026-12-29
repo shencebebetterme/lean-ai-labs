@@ -1,0 +1,37 @@
+name = "lean-factory-academy"
+version = "0.1.0"
+defaultTargets = ["MiniGPU", "MiniTensor", "MiniFloat", "MiniAttention", "MiniCompiler", "MiniCollectives", "MiniAutodiff", "MiniKVCache", "academy"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Gallery"
+
+[[lean_lib]]
+name = "MiniGPU"
+
+[[lean_lib]]
+name = "MiniTensor"
+
+[[lean_lib]]
+name = "MiniFloat"
+
+[[lean_lib]]
+name = "MiniAttention"
+
+[[lean_lib]]
+name = "MiniCompiler"
+
+[[lean_lib]]
+name = "MiniCollectives"
+
+[[lean_lib]]
+name = "MiniAutodiff"
+
+[[lean_lib]]
+name = "MiniKVCache"
+
+[[lean_exe]]
+name = "academy"
+root = "Main"

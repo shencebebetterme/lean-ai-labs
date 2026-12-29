@@ -1,0 +1,51 @@
+# Lean Factory Academy
+
+[English](README.md)
+
+**512 个地址中有 504 个错位，为什么一次测试还能全过？** 按普通行优先顺序写入，再按 GPU 分块布局读取，只要所有位置都存同一个数，错排就看不出来。给每个地址贴上九位二进制标签，分九次读取，就能恢复全部来源。只用两种测试值、预先固定输入、要求能分辨任意固定读址映射时，九次也是下界。可以先读[构造](MiniGPU/Tile.lean)和[计数证明](MiniGPU/LowerBound.lean)。
+
+这里有八个可单独使用的 Lean 4 小项目。每课都用一个可运行的错误例子引出一般定理。安装 Lean 4.35.0 后即可离线运行，无需 GPU、数值软件包或模型权重。
+
+## 运行
+
+安装 [Elan](https://lean-lang.org/install/) 后，从仓库根目录执行。
+
+```sh
+lake build
+lake exe academy --zh
+lake exe academy MiniAttention --zh
+lake exe academy MiniAutodiff --json
+lake exe academy MiniGPU --samples
+```
+
+也可以只构建一课，再用 Lean 解释器运行对应的入口。
+
+```sh
+lake build MiniTensor
+lake env lean --run MiniTensor/Demo.lean --zh
+```
+
+## 从反例选课
+
+| 项目 | 现象 | 一般结论 |
+|---|---|---|
+| MiniGPU | 504 个地址错位仍通过常数测试 | [九组二值测试足以识别每个地址](MiniGPU/Tile.lean) |
+| MiniTensor | 形状正确的 2 × 2 矩阵乘法选错了键 | [所有查询都发现不了转置错误的充要条件](MiniTensor/AttentionScore.lean) |
+| MiniFloat | 2 连加两次 0.5 仍得 2 | [E2M1 数值网格上的最近偶数舍入](MiniFloat/E2M1.lean) |
+| MiniAttention | 两个分块合并后，−4/5 变成 +1 | [任意二叉归约树上的精确尺度对齐](MiniAttention/Online.lean) |
+| MiniCompiler | 把除法替换为右移后，−1 变成 −2 | [按非负性与奇偶性生成正确的目标代码](MiniCompiler/Half.lean) |
+| MiniCollectives | 步长二让一半节点被重复计数 | [任意正数个节点的环形全归约](MiniCollectives/Ring.lean) |
+| MiniAutodiff | 输入被复用，梯度从 7 变成 1 | [反向累加结果等于精确的一次项系数](MiniAutodiff/Reverse.lean) |
+| MiniKVCache | 一个请求改写了另一个请求的缓存 | [任意通过检查的写入序列保持逻辑语义](MiniKVCache/Pages.lean) |
+
+## 复核
+
+```sh
+./scripts/check.sh
+```
+
+除 Lean 工具链外，完整检查还需要 Bash 和 Python 3.10 以上。脚本将构建警告视为错误，执行[公理审计](tests/Audit.lean)，用 `leanchecker` 重放库及命令行模块，逐个运行八个入口，并用 [Python 标准库独立重算 2,647 行样本](tests/reference.py)。定理依赖只允许 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+两种 JSON 输出都是数组，每课占一个元素。单课命令输出长度为一的数组。`--samples` 还会列出字段名及整行整数。用 `lake exe academy --help` 查看课程清单。
+
+每个定理都有明确的模型范围，例如有限视图、整数、精确二进制有理权重或顺序存储。本项目不运行厂商 GPU 内核，不验证完整编译产物，也不对执行速度和并发事务作保证。
