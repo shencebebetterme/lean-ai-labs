@@ -1,0 +1,1 @@
+{"data": {"a": [0, 4, 16], "b": [2, 4, -8], "cap": 2, "first": [[0, 4, true], [2, 7, false]], "joined": [2, 5, -4], "second": [[2, -2, true]]}, "lab": "MiniAttention", "schema": "lean-ai-labs/cpu-v1"}

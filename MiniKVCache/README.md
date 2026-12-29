@@ -1,6 +1,6 @@
 # MiniKVCache · Two owners of one page
 
-[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniKVCache)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniKVCache) · [CPU captures](../examples/observations/README.md) · [Lean](Capture.lean)
 
 Two requests share [10, 11]. Request zero replaces 11 with 99. Exactly one request should observe the change.
 

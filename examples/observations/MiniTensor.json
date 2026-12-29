@@ -1,0 +1,1 @@
+{"data": {"output": [[2, -3], [5, 4]], "storage": [99, 2, 5, 99, -3, 4, 99]}, "lab": "MiniTensor", "schema": "lean-ai-labs/cpu-v1"}

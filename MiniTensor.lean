@@ -1,3 +1,4 @@
+import MiniTensor.Capture
 import Gallery
 import MiniTensor.Solution
 

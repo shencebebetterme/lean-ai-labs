@@ -1,3 +1,4 @@
+import MiniCollectives.Capture
 import Gallery
 import MiniCollectives.Solution
 

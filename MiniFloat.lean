@@ -1,3 +1,4 @@
+import MiniFloat.Capture
 import Gallery
 import MiniFloat.Solution
 

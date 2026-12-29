@@ -1,3 +1,4 @@
+import MiniCompiler.Capture
 import Gallery
 import MiniCompiler.Solution
 

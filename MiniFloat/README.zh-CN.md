@@ -1,6 +1,6 @@
 # MiniFloat · 连加一百次 0.5
 
-[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniFloat/zh)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniFloat/zh) · [实测记录](../examples/observations/README.md) · [Lean](Capture.lean)
 
 从 2 开始。每次加 0.5 后都舍入到四位浮点格式，重复一百次，结果会动一下吗？
 

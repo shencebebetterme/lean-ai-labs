@@ -1,6 +1,6 @@
 # MiniCollectives · Four ranks, two rings
 
-[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniCollectives)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniCollectives) · [CPU captures](../examples/observations/README.md) · [Lean](Capture.lean)
 
 Give four ranks the integers 1, 2, 4 and 8. After three rounds, every rank must report 15. Change the neighbor stride to two. Now no rank reports 15.
 

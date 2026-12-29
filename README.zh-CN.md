@@ -40,6 +40,17 @@ lake env lean --run MiniTensor/Demo.lean --zh
 | [MiniAutodiff](MiniAutodiff/README.zh-CN.md) | 输入被复用，梯度从 7 变成 1 | [反向累加结果等于精确的一次项系数](MiniAutodiff/Reverse.lean) |
 | [MiniKVCache](MiniKVCache/README.zh-CN.md) | 一个请求改写了另一个请求的缓存 | [任意通过检查的写入序列保持逻辑语义](MiniKVCache/Pages.lean) |
 
+## 复验另外七组 CPU 实验
+
+[七组真实观测和反例](examples/observations/README.md)覆盖 PyTorch 张量与四进程 Gloo、ml_dtypes 低精度转换和 Clang 编译的 C 函数。通信实验中，两次执行的四个进程最终都得到 8。步长错误的执行仍有 18 个中间值不符。以下命令可生成和核验对应的反例证书，两次都应退出 1。正常记录退出 0，格式、证书或工具错误退出 2。
+
+```sh
+out=$(mktemp -d)
+casefile=examples/observations/MiniCollectives-bad.json
+python3 -S scripts/experiments.py "$casefile" --write "$out/Ring.lean"
+python3 -S scripts/experiments.py "$casefile" --verify "$out/Ring.lean"
+```
+
 ## 复验 FX 计算图
 
 PyTorch 的[正常记录](examples/autodiff.json)和[故障记录](examples/bad-gradient.json)使用相同的标量计算图、输入 (3, −2)、种子 −3 和初始梯度 (5, 7)。两次输出都是 −24。第二次通过反向传播钩子把第一项增量清零，梯度由 (47, −29) 变为 (5, −29)。
@@ -54,7 +65,7 @@ python3 scripts/autodiff.py examples/bad-gradient.json  # 退出 1
 
 [双向定理](MiniAutodiff/Capture.lean)刻画了接受记录的充要条件。Lean 根据槽位引用重建表达式。逐个扰动输入时，各项实测梯度增量必须是带种子输出展开中唯一的一次项系数，余项可被步长的平方整除。[命令行](scripts/autodiff.py)用内核复验通过（0）或拒绝（1）。输入格式错误、证书与输入错配、工具故障均退出 2。验证器重新生成含输入 SHA-256 的证书，逐字节比较，仅执行自己生成的源码。
 
-模型处理标量整数加法和乘法，最多 4 个输入、16 条指令、展开后 63 个节点。记录来源、计算图导出和 JSON 解析属于信任边界。这些 CPU float64 小样例可用精确整数描述，定理不保证任意浮点舍入。安装 PyTorch 后运行 `python3 tests/capture_torch.py`，即可重新采集两份记录并核对 13 × 13 网格上的 338 次反向传播。实测版本为 2.8.0 CPU。其余七章保留教学模型。
+模型处理标量整数加法和乘法，最多 4 个输入、16 条指令、展开后 63 个节点。记录来源、计算图导出和 JSON 解析属于信任边界。这些 CPU float64 小样例可用精确整数描述，定理不保证任意浮点舍入。安装 PyTorch 后运行 `python3 tests/capture_torch.py`，即可重新采集两份记录并核对 13 × 13 网格上的 338 次反向传播。实测版本为 2.8.0 CPU。
 
 ## 复核
 

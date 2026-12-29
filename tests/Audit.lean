@@ -8,14 +8,14 @@ run_cmd do
   let env ← getEnv
   let projects := [`MiniGPU, `MiniTensor, `MiniFloat, `MiniAttention, `MiniCompiler, `MiniCollectives, `MiniAutodiff, `MiniKVCache]
   let required := [
-    ``MiniGPU.nine_iff, ``MiniGPU.need_nine, ``MiniGPU.pack_correct,
-    ``MiniTensor.transpose_view, ``MiniTensor.silent_iff, ``MiniTensor.one_hot_complete,
-    ``MiniFloat.table_correct, ``MiniFloat.nearest_even, ``MiniFloat.delayed_rounding,
-    ``MiniAttention.merge_scale, ``MiniAttention.run_correct, ``MiniAttention.defined_iff,
-    ``MiniCompiler.lower_correct, ``MiniCompiler.same_value,
-    ``MiniCollectives.all_reduce, ``MiniCollectives.uniform_blind,
+    ``MiniGPU.Capture.sound, ``MiniGPU.nine_iff, ``MiniGPU.need_nine, ``MiniGPU.pack_correct,
+    ``MiniTensor.Capture.sound, ``MiniTensor.transpose_view, ``MiniTensor.silent_iff, ``MiniTensor.one_hot_complete,
+    ``MiniFloat.Capture.sound, ``MiniFloat.table_correct, ``MiniFloat.nearest_even, ``MiniFloat.delayed_rounding,
+    ``MiniAttention.Capture.sound, ``MiniAttention.merge_scale, ``MiniAttention.run_correct, ``MiniAttention.defined_iff,
+    ``MiniCompiler.Capture.sound, ``MiniCompiler.lower_correct, ``MiniCompiler.same_value,
+    ``MiniCollectives.Capture.sound, ``MiniCollectives.all_reduce, ``MiniCollectives.uniform_blind,
     ``MiniAutodiff.gradient_expansion, ``MiniAutodiff.unique_coefficient, ``MiniAutodiff.Capture.check_iff,
-    ``MiniKVCache.trace_correct, ``MiniKVCache.available_iff]
+    ``MiniKVCache.Capture.sound, ``MiniKVCache.trace_correct, ``MiniKVCache.available_iff]
   for n in required do
     unless (← getConstInfo n).isTheorem do throwError "Expected a theorem {n}"
   let mut count : Nat := 0

@@ -1,0 +1,1 @@
+{"data": {"after": {"pool": [[11, 12], [11, 99]], "table": [1, 0]}, "before": {"pool": [[11, 12], [0, 0]], "table": [0, 0]}, "write": [0, 1, 99, 1]}, "lab": "MiniKVCache", "schema": "lean-ai-labs/cpu-v1"}

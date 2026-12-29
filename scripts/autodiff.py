@@ -96,30 +96,33 @@ end Recorded
                              "value": c["value"], "observed": c["observed"]}
 
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+def replay_cli(builder, description):
+    cli = argparse.ArgumentParser(description=description)
     cli.add_argument("capture", type=Path)
     action = cli.add_mutually_exclusive_group()
     action.add_argument("--write", type=Path)
     action.add_argument("--verify", type=Path)
     args = cli.parse_args()
     try:
-        source, report = certificate(args.capture.read_bytes())
+        with args.capture.open("rb") as inp:
+            source, report = builder(inp.read(16385))
         if args.verify:
-            require(args.verify.read_bytes() == source, "certificate mismatch")
+            with args.verify.open("rb") as inp:
+                require(inp.read(len(source) + 1) == source, "certificate mismatch")
         # Only typed, regenerated literals reach Lean.
-        subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "--stdin"],
-                       cwd=ROOT, input=source, stdout=sys.stderr, check=True,
+        subprocess.run(["lake", "env", "lean", "--trust=0", "-s64000",
+                        "-DwarningAsError=true", "--stdin"],
+                       cwd=ROOT, input=source, stdout=sys.stderr, check=True, timeout=120,
                        env=dict(os.environ, LEAN_NUM_THREADS="4"))
         if args.write:
             with args.write.open("xb") as out:
                 out.write(source)
         print(json.dumps(report, sort_keys=True))
         return int(not report["accepted"])
-    except (OSError, ValueError, RecursionError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as exc:
         print(exc, file=sys.stderr)
         return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(replay_cli(certificate, __doc__))

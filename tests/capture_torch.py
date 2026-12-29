@@ -57,8 +57,14 @@ def capture(gm, ops, output, inputs, seed, initial, faulty=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--write", action="store_true", help="update saved captures")
+    action = cli.add_mutually_exclusive_group()
+    action.add_argument("--out", type=Path, help="export fresh observations")
+    action.add_argument("--write", action="store_true", help="update saved captures")
     args = cli.parse_args()
+    if not __debug__:
+        raise RuntimeError("FX comparison requires Python assertions")
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
     gm = torch.fx.symbolic_trace(polynomial)
     graph = extract(gm)
     records = [capture(gm, *graph, [3, -2], -3, [5, 7], fault) for fault in (False, True)]
@@ -67,12 +73,16 @@ def main():
     for name, c in zip(("autodiff", "bad-gradient"), records):
         path = ROOT / "examples" / (name + ".json")
         raw = (json.dumps(c, indent=2) + "\n").encode()
+        if args.out:
+            with (args.out / path.name).open("xb") as f:
+                f.write(raw)
         if args.write:
             path.write_bytes(raw)
         assert path.read_bytes() == raw, path
     [lesson] = json.loads(subprocess.check_output(
         [ROOT / ".lake/build/bin/academy", "MiniAutodiff", "--samples"]))
     rows = lesson["rows"]
+    assert len(rows) == 169
     assert {(r[0], r[1]) for r in rows} == {(x, y) for x in range(-6, 7) for y in range(-6, 7)}
     for x, y, _, _, v, dx, dy, seeded in rows:
         a = capture(gm, *graph, [x, y], 1, [0, 0])

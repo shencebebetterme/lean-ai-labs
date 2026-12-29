@@ -1,6 +1,6 @@
 # MiniAttention · Merging two normalized chunks
 
-[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniAttention)
+[All lessons](../README.md) · [中文](README.zh-CN.md) · [Offline lab](../index.html#MiniAttention) · [CPU captures](../examples/observations/README.md) · [Lean](Capture.lean)
 
 Two live tokens have scores 0, 2 and scalar values 4, −2. Use weights 2⁰ and 2². Their weighted average is negative. Why does the naive blocked code predict a positive result?
 

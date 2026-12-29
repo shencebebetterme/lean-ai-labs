@@ -1,6 +1,6 @@
 # MiniKVCache · 同一页，两个所有者
 
-[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniKVCache/zh)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniKVCache/zh) · [实测记录](../examples/observations/README.md) · [Lean](Capture.lean)
 
 两条请求共享 [10, 11]。请求零把 11 改为 99，只有它自己应该看见变化。
 

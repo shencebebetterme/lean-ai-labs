@@ -1,3 +1,4 @@
+import MiniAttention.Capture
 import Gallery
 import MiniAttention.Solution
 

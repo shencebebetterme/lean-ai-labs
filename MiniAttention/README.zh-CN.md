@@ -1,6 +1,6 @@
 # MiniAttention · 合并局部归一化结果
 
-[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniAttention/zh)
+[全部课程](../README.zh-CN.md) · [English](README.md) · [离线实验](../index.html#MiniAttention/zh) · [实测记录](../examples/observations/README.md) · [Lean](Capture.lean)
 
 两个有效词元的分数为 0、2，标量值为 4、−2。权重取 2⁰ 和 2²，加权平均明显为负。为什么直接合并两个分块的实现却得到了正值？
 

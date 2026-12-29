@@ -1,3 +1,4 @@
+import MiniGPU.Capture
 import Gallery
 import MiniGPU.LowerBound
 import MiniGPU.Solution
