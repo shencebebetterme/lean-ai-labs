@@ -71,6 +71,20 @@ python3 scripts/autodiff.py examples/bad-gradient.json  # 退出 1
 
 模型处理标量整数加法和乘法，最多 4 个输入、16 条指令、展开后 63 个节点。记录来源、计算图导出和 JSON 解析属于信任边界。这些 CPU float64 小样例可用精确整数描述，定理不保证任意浮点舍入。安装 PyTorch 后运行 `python3 tests/capture_torch.py`，即可重新采集两份记录并核对 13 × 13 网格上的 338 次反向传播。实测版本为 2.8.0 CPU。
 
+## 跟踪反向传播中的 BatchNorm 状态
+
+[直接执行](examples/batchnorm/direct.json)和[整层启用激活检查点](examples/batchnorm/checkpoint.json)时，14 个训练输出在 Q16 网格上完全一致。反向传播时，PyTorch 重算检查点内的 BatchNorm1d 层。四个逻辑批次让计数器升到八，四个评估输出全部改变。
+
+```sh
+out=$(mktemp -d)
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
+python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json  # 退出 1
+```
+
+[MiniAutodiff 扩展实验](MiniAutodiff/README.zh-CN.md#batchnorm)检查单个 CPU 通道，要求每个逻辑批次只更新一次状态，运行缓冲区精确落在 Q16 网格上，输出误差严格小于半个刻度。[Lean 从初态与有序输入重建每个前缀](MiniAutodiff/BatchNorm.lean)。签发和核验命令在一致时均退出 0，证明存在偏差时退出 1，输入格式错误、证书错配或工具错误时退出 2。离线测试还拒绝 99 个单字段改动，接受同一批次的 45 种其他分块方式。
+
 ## 复核
 
 ```sh

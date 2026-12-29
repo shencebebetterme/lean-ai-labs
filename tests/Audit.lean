@@ -15,6 +15,9 @@ run_cmd do
     ``MiniCompiler.Capture.sound, ``MiniCompiler.lower_correct, ``MiniCompiler.same_value,
     ``MiniCollectives.Capture.sound, ``MiniCollectives.all_reduce, ``MiniCollectives.uniform_blind,
     ``MiniAutodiff.gradient_expansion, ``MiniAutodiff.unique_coefficient, ``MiniAutodiff.Capture.check_iff,
+    ``MiniAutodiff.BatchNorm.merge_flatten, ``MiniAutodiff.BatchNorm.centered_identity,
+    ``MiniAutodiff.BatchNorm.InCell.unique, ``MiniAutodiff.BatchNorm.prefix_correct,
+    ``MiniAutodiff.BatchNorm.sound, ``MiniAutodiff.BatchNorm.matches_iff, ``MiniAutodiff.BatchNorm.same_inputs,
     ``MiniKVCache.Capture.sound, ``MiniKVCache.trace_correct, ``MiniKVCache.available_iff]
   for n in required do
     unless (← getConstInfo n).isTheorem do throwError "Expected a theorem {n}"

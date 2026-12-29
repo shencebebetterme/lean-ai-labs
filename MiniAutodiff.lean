@@ -1,6 +1,7 @@
 import Gallery
 import MiniAutodiff.Solution
 import MiniAutodiff.Capture
+import MiniAutodiff.BatchNorm
 
 namespace MiniAutodiff
 

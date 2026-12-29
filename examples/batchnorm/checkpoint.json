@@ -1,0 +1,118 @@
+{
+  "evaluation": [
+    -331063,
+    -103112,
+    -11932,
+    261609
+  ],
+  "frozen": {
+    "num_batches_tracked": 8,
+    "running_mean": 148224,
+    "running_var": 135424
+  },
+  "initial": {
+    "num_batches_tracked": 0,
+    "running_mean": 0,
+    "running_var": 65536
+  },
+  "momentum": 32768,
+  "probe": [
+    -5,
+    0,
+    2,
+    8
+  ],
+  "schema": "batchnorm1d-f64-cpu-q16-v1",
+  "steps": [
+    {
+      "after": {
+        "num_batches_tracked": 2,
+        "running_mean": 49152,
+        "running_var": 606208
+      },
+      "chunks": [
+        [
+          -2
+        ],
+        [
+          -2
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "training": [
+        -65536,
+        -65536,
+        65536,
+        65536
+      ]
+    },
+    {
+      "after": {
+        "num_batches_tracked": 4,
+        "running_mean": 208896,
+        "running_var": 593920
+      },
+      "chunks": [
+        [
+          1,
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "training": [
+        -80265,
+        0,
+        80265
+      ]
+    },
+    {
+      "after": {
+        "num_batches_tracked": 6,
+        "running_mean": 3072,
+        "running_var": 541696
+      },
+      "chunks": [
+        [
+          -3
+        ],
+        [
+          1
+        ]
+      ],
+      "training": [
+        -65536,
+        65536
+      ]
+    },
+    {
+      "after": {
+        "num_batches_tracked": 8,
+        "running_mean": 148224,
+        "running_var": 135424
+      },
+      "chunks": [
+        [
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "training": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

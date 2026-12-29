@@ -71,6 +71,20 @@ python3 scripts/autodiff.py examples/bad-gradient.json  # exit 1
 
 The model covers scalar integer addition and multiplication, up to four inputs, 16 instructions and 63 expanded nodes. It trusts extraction, JSON decoding and provenance. Exact integers model these small CPU float64 runs. The proof gives no floating-point rounding guarantee. With PyTorch installed (tested on 2.8.0 CPU), run `python3 tests/capture_torch.py` to recapture both files and compare 338 backward passes to Lean over a 13 × 13 grid.
 
+## Follow BatchNorm state through backward
+
+All 14 training outputs agree on the Q16 grid in the [direct run](examples/batchnorm/direct.json) and the [checkpointed run](examples/batchnorm/checkpoint.json). During backward, PyTorch recomputes the checkpointed BatchNorm1d layer. Four logical batches now leave the counter at eight. All four evaluation outputs change.
+
+```sh
+out=$(mktemp -d)
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
+python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json  # exit 1
+```
+
+[The MiniAutodiff extension](MiniAutodiff/README.md#batchnorm) checks one CPU channel, one state update per logical batch, exact Q16 running buffers and strict half-tick output bounds. [Lean rebuilds every prefix](MiniAutodiff/BatchNorm.lean) from the initial state and ordered inputs. Both certificate options return 0 for agreement, 1 for a proved discrepancy and 2 for malformed input, a mismatched proof or a tool error. The offline tests also reject 99 single-field changes and accept 45 alternative ways to split the same batches.
+
 ## Check the evidence
 
 ```sh
