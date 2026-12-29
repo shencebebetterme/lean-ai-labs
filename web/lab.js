@@ -284,7 +284,7 @@ function start() {
     window.scrollTo(0,0);
   }
   document.documentElement.lang = t("en", "zh-CN");
-  document.title = entry.name + " · Lean Factory Academy";
+  document.title = entry.name + " · Lean AI Labs";
   el("language").textContent = t("中文", "English");
   el("language").onclick = () => {location.hash = "#" + entry.name + t("/zh", "");};
   el("contents").textContent = t("Experiments", "实验目录");

@@ -27,7 +27,7 @@ def exercise(page, mobile):
             page.select_option("#mobile-picker", str(i))
         else:
             page.click(f"#lessons a[href='#{name}']")
-        page.wait_for_function("n => document.title === n + ' · Lean Factory Academy'", arg=name)
+        page.wait_for_function("n => document.title === n + ' · Lean AI Labs'", arg=name)
         initial = page.inner_text("#figure")
         assert initial and "undefined" not in initial
         source = page.get_attribute("#proof", "href")

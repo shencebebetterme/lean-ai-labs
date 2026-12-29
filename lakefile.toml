@@ -1,4 +1,4 @@
-name = "lean-factory-academy"
+name = "lean-ai-labs"
 version = "0.1.0"
 defaultTargets = ["MiniGPU", "MiniTensor", "MiniFloat", "MiniAttention", "MiniCompiler", "MiniCollectives", "MiniAutodiff", "MiniKVCache", "academy"]
 

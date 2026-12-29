@@ -1,4 +1,4 @@
-# Lean Factory Academy
+# Lean AI Labs
 
 [中文导读](README.zh-CN.md)
 

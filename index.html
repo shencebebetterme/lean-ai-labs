@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-  <title>Lean Factory Academy</title>
+  <title>Lean AI Labs</title>
   <style>:root {
   --ink: #14213a; --sub: #485971; --faint: #697795; --line: #d6e0f0;
   --blue: #1355c6; --light: #e5eeff; --teal: #086b57; --mint: #dcf5ec;
@@ -142,7 +142,7 @@ code { font-size: 13px; line-height: 1.5; color: var(--sub); overflow-wrap: anyw
         <path fill="#1558cc" d="M0 0h10v10H0zm12 0h10v10H12zm12 0h10v10H24zM0 12h10v10H0zm0 12h10v10H0zm12 0h10v10H12zm12 0h10v10H24z"/>
         <path fill="#e55328" d="M12 12h10v10H12z"/>
       </svg>
-      <span>Lean Factory <b>Academy</b></span>
+      <span>Lean AI <b>Labs</b></span>
     </div>
     <div class="toolbar"><span id="version">LEAN 4.35.0</span><button id="language" type="button"></button></div>
   </header>
@@ -467,7 +467,7 @@ function start() {
     window.scrollTo(0,0);
   }
   document.documentElement.lang = t("en", "zh-CN");
-  document.title = entry.name + " · Lean Factory Academy";
+  document.title = entry.name + " · Lean AI Labs";
   el("language").textContent = t("中文", "English");
   el("language").onclick = () => {location.hash = "#" + entry.name + t("/zh", "");};
   el("contents").textContent = t("Experiments", "实验目录");
