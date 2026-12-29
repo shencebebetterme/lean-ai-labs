@@ -40,6 +40,22 @@ lake env lean --run MiniTensor/Demo.lean
 | [MiniAutodiff](MiniAutodiff/README.md) | An overwrite drops the gradient of a reused input from 7 to 1 | [Reverse accumulation and the exact linear term](MiniAutodiff/Reverse.lean) |
 | [MiniKVCache](MiniKVCache/README.md) | One request changes another request’s cached value | [Copy-on-write refinement for every accepted history](MiniKVCache/Pages.lean) |
 
+## Replay an FX capture
+
+[The reference run](examples/autodiff.json) and [the faulty run](examples/bad-gradient.json) share a scalar PyTorch FX graph, input (3, −2), seed −3 and initial gradients (5, 7). The value is −24 in both runs. An injected backward hook zeroes the first contribution, so the recorded gradient becomes (5, −29) instead of (47, −29).
+
+```sh
+lake build
+out=$(mktemp -d)
+python3 scripts/autodiff.py examples/autodiff.json --write "$out/Gradient.lean"
+python3 scripts/autodiff.py examples/autodiff.json --verify "$out/Gradient.lean"
+python3 scripts/autodiff.py examples/bad-gradient.json  # exit 1
+```
+
+[The theorem](MiniAutodiff/Capture.lean) characterizes acceptance in both directions. Each observed increment must be the unique linear coefficient of the seeded output for perturbations of that input, with an exact quadratic remainder. Lean reconstructs the expression from slot references. [The CLI](scripts/autodiff.py) checks a concrete acceptance (0) or rejection (1) in the kernel. Malformed input, a stale certificate and tool errors return 2. The verifier compares regenerated proof bytes including the input SHA-256 and runs only its own generated source.
+
+The model covers scalar integer addition and multiplication, up to four inputs, 16 instructions and 63 expanded nodes. It trusts extraction, JSON decoding and provenance. Exact integers model these small CPU float64 runs. The proof gives no floating-point rounding guarantee. With PyTorch installed (tested on 2.8.0 CPU), run `python3 tests/capture_torch.py` to recapture both files and compare 338 backward passes to Lean over a 13 × 13 grid. The other seven chapters retain their teaching models.
+
 ## Check the evidence
 
 ```sh

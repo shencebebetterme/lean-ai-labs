@@ -1,5 +1,6 @@
 import Gallery
 import MiniAutodiff.Solution
+import MiniAutodiff.Capture
 
 namespace MiniAutodiff
 

@@ -14,7 +14,7 @@ run_cmd do
     ``MiniAttention.merge_scale, ``MiniAttention.run_correct, ``MiniAttention.defined_iff,
     ``MiniCompiler.lower_correct, ``MiniCompiler.same_value,
     ``MiniCollectives.all_reduce, ``MiniCollectives.uniform_blind,
-    ``MiniAutodiff.gradient_expansion, ``MiniAutodiff.unique_coefficient,
+    ``MiniAutodiff.gradient_expansion, ``MiniAutodiff.unique_coefficient, ``MiniAutodiff.Capture.check_iff,
     ``MiniKVCache.trace_correct, ``MiniKVCache.available_iff]
   for n in required do
     unless (← getConstInfo n).isTheorem do throwError "Expected a theorem {n}"
