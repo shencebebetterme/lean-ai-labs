@@ -1,12 +1,51 @@
 # Lean AI Labs · AI 系统实验室
 
-[English](README.md) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory/blob/main/README.zh-CN.md)
+通过八个 Lean 4 实验，从 CPU 实测出发，验证张量布局、梯度、注意力和分布式执行。
+
+[English](README.md) · [八个实验](#从反例选课) · [离线实验页](index.html) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory/blob/main/README.zh-CN.md)
+
+> **4 个批次，BatchNorm 更新了 8 次。在 Q16 网格上，14 个训练输出都对得上，4 个评估输出却全部改变。**
+
+给模型加激活检查点时，先看反向传播后的运行统计量。这组 [PyTorch CPU 实验](tests/capture_batchnorm.py)把整个 `BatchNorm1d` 层放进检查点，反向重算让均值、方差和批次计数都多更新了一次。
+
+## 跟踪反向传播中的 BatchNorm 状态
+
+安装[指定的 Lean 工具链](lean-toolchain)和 Python 3.10+ 后，在仓库根目录离线复验这两份记录。只需 Python 标准库。
+
+```sh
+lake build MiniAutodiff.BatchNorm
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json
+
+# 反例，预期退出码 1
+python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json
+```
+
+| [复验结果](scripts/batchnorm.py)与实测输出 | [直接执行](examples/batchnorm/direct.json) | [整层重算](examples/batchnorm/checkpoint.json) |
+|---|---:|---:|
+| `observed_batches` | 4 | 8 |
+| `errors.training` | 0 | 0 |
+| `errors.evaluation` | 0 | 4 |
+| 输入 2 时的评估输出（Q16 刻度） | 6,193 | −11,932 |
+| 退出码 | 0 | 1 |
+
+每个刻度代表 1/65,536。第一批结束后，`num_batches_tracked` 就已经是 2，预期为 1。要避免重复更新，可以把检查点移到层后的无状态平方运算上。[72 组对照实验](tests/compare_batchnorm.py)中，这样做均与直接执行的记录一致。
+
+[Lean](MiniAutodiff/BatchNorm.lean)从初态和有序输入逐批重建状态，要求每个逻辑批次更新一次。证明依赖可信的批次边界与采集，覆盖单个 CPU 通道、精确落在 Q16 网格上的运行统计量和误差严格小于半个刻度的输出。退出码 1 表示内核确认记录违反了约定，2 表示输入、证书或工具错误。
+
+使用同一组退出码[签发与核验证书](MiniAutodiff/README.zh-CN.md#batchnorm)，还可以复验[累积平均](examples/batchnorm/cumulative.json)的记录。离线测试拒绝 99 个单字段改动，接受同一批次的 45 种其他分块方式。
+
+```sh
+out=$(mktemp -d)
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
+```
+
+## 运行
 
 八个 Lean 4 实验把 CPU 实测记录与形式化证明联系起来，涵盖张量寻址、数值格式、自动微分、编译、通信、注意力和缓存。每个实验都提供可执行反例、练习和经过核验的解答。证明模块只依赖 Lean 4.35.0 标准库，可离线运行。
 
 [复验命令与证明](https://github.com/shencebebetterme/LeanFactory/blob/main/PROJECTS.md#lean-ai-labs)
-
-## 运行
 
 安装 [Elan](https://lean-lang.org/install/) 后，从仓库根目录执行。
 
@@ -70,20 +109,6 @@ python3 scripts/autodiff.py examples/bad-gradient.json  # 退出 1
 [双向定理](MiniAutodiff/Capture.lean)刻画了接受记录的充要条件。Lean 根据槽位引用重建表达式。逐个扰动输入时，各项实测梯度增量必须是带种子输出展开中唯一的一次项系数，余项可被步长的平方整除。[命令行](scripts/autodiff.py)用内核复验通过（0）或拒绝（1）。输入格式错误、证书与输入错配、工具故障均退出 2。验证器重新生成含输入 SHA-256 的证书，逐字节比较，仅执行自己生成的源码。
 
 模型处理标量整数加法和乘法，最多 4 个输入、16 条指令、展开后 63 个节点。记录来源、计算图导出和 JSON 解析属于信任边界。这些 CPU float64 小样例可用精确整数描述，定理不保证任意浮点舍入。安装 PyTorch 后运行 `python3 tests/capture_torch.py`，即可重新采集两份记录并核对 13 × 13 网格上的 338 次反向传播。实测版本为 2.8.0 CPU。
-
-## 跟踪反向传播中的 BatchNorm 状态
-
-[直接执行](examples/batchnorm/direct.json)和[整层启用激活检查点](examples/batchnorm/checkpoint.json)时，14 个训练输出在 Q16 网格上完全一致。反向传播时，PyTorch 重算检查点内的 BatchNorm1d 层。四个逻辑批次让计数器升到八，四个评估输出全部改变。
-
-```sh
-out=$(mktemp -d)
-python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
-python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
-python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
-python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json  # 退出 1
-```
-
-[MiniAutodiff 扩展实验](MiniAutodiff/README.zh-CN.md#batchnorm)检查单个 CPU 通道，要求每个逻辑批次只更新一次状态，运行缓冲区精确落在 Q16 网格上，输出误差严格小于半个刻度。[Lean 从初态与有序输入重建每个前缀](MiniAutodiff/BatchNorm.lean)。签发和核验命令在一致时均退出 0，证明存在偏差时退出 1，输入格式错误、证书错配或工具错误时退出 2。离线测试还拒绝 99 个单字段改动，接受同一批次的 45 种其他分块方式。
 
 ## 复核
 

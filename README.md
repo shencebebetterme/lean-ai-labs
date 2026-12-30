@@ -1,12 +1,51 @@
 # Lean AI Labs
 
-[中文导读](README.zh-CN.md) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory)
+Eight hands-on Lean 4 labs connect CPU experiments to proofs about tensor layouts, gradients, attention and distributed execution.
+
+[中文导读](README.zh-CN.md) · [Eight labs](#choose-an-experiment) · [Offline lab](index.html) · [LeanFactory](https://github.com/shencebebetterme/LeanFactory)
+
+> **Four batches, eight BatchNorm updates. On the Q16 grid, all 14 training outputs matched and all four evaluation outputs changed.**
+
+When placing an activation checkpoint, inspect running statistics after backward. In this [PyTorch CPU experiment](tests/capture_batchnorm.py), checkpointing the whole `BatchNorm1d` layer made backward recompute it and update the mean, variance and batch count a second time.
+
+## Follow BatchNorm state through backward
+
+Replay these two recordings offline from the repository root with the [pinned Lean toolchain](lean-toolchain) and Python 3.10+. Only the Python standard library is needed.
+
+```sh
+lake build MiniAutodiff.BatchNorm
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json
+
+# Counterexample, expected exit 1
+python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json
+```
+
+| [Replay](scripts/batchnorm.py) and recorded outputs | [Direct](examples/batchnorm/direct.json) | [Whole layer checkpointed](examples/batchnorm/checkpoint.json) |
+|---|---:|---:|
+| `observed_batches` | 4 | 8 |
+| `errors.training` | 0 | 0 |
+| `errors.evaluation` | 0 | 4 |
+| Evaluation for input 2 in Q16 ticks | 6,193 | −11,932 |
+| Exit code | 0 | 1 |
+
+Each tick represents 1/65,536. After the first batch, `num_batches_tracked` already reads 2 instead of 1. Try moving the checkpoint to the stateless square after the layer. That placement preserved the direct recording in [all 72 comparisons](tests/compare_batchnorm.py).
+
+[Lean](MiniAutodiff/BatchNorm.lean) rebuilds each prefix from the initial state and ordered inputs, requiring one update per logical batch. The proof assumes faithful capture and trusted batch boundaries. It covers one CPU channel, exact Q16 running statistics and output error strictly below half a tick. Exit 1 means the kernel has checked a proof that the record violates this contract. Exit 2 signals an input, certificate or tool error.
+
+The same exit codes apply when [issuing and verifying a proof](MiniAutodiff/README.md#batchnorm). Also try the [cumulative average](examples/batchnorm/cumulative.json). Offline tests reject 99 single-field changes and accept 45 alternative ways to split the same batches.
+
+```sh
+out=$(mktemp -d)
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
+python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
+```
+
+## Run
 
 Eight Lean 4 labs connect CPU observations to proofs about tensor indexing, numerical formats, automatic differentiation, compilation, communication, attention and caching. Each lab includes an executable counterexample, an exercise and a checked solution. The proof modules use only the Lean 4.35.0 standard library and run offline.
 
 [Replay a proof](https://github.com/shencebebetterme/LeanFactory/blob/main/PROJECTS.md#lean-ai-labs)
-
-## Run
 
 Install [Elan](https://lean-lang.org/install/), then run from this checkout.
 
@@ -70,20 +109,6 @@ python3 scripts/autodiff.py examples/bad-gradient.json  # exit 1
 [The theorem](MiniAutodiff/Capture.lean) characterizes acceptance in both directions. Each observed increment must be the unique linear coefficient of the seeded output for perturbations of that input, with an exact quadratic remainder. Lean reconstructs the expression from slot references. [The CLI](scripts/autodiff.py) checks a concrete acceptance (0) or rejection (1) in the kernel. Malformed input, a stale certificate and tool errors return 2. The verifier compares regenerated proof bytes including the input SHA-256 and runs only its own generated source.
 
 The model covers scalar integer addition and multiplication, up to four inputs, 16 instructions and 63 expanded nodes. It trusts extraction, JSON decoding and provenance. Exact integers model these small CPU float64 runs. The proof gives no floating-point rounding guarantee. With PyTorch installed (tested on 2.8.0 CPU), run `python3 tests/capture_torch.py` to recapture both files and compare 338 backward passes to Lean over a 13 × 13 grid.
-
-## Follow BatchNorm state through backward
-
-All 14 training outputs agree on the Q16 grid in the [direct run](examples/batchnorm/direct.json) and the [checkpointed run](examples/batchnorm/checkpoint.json). During backward, PyTorch recomputes the checkpointed BatchNorm1d layer. Four logical batches now leave the counter at eight. All four evaluation outputs change.
-
-```sh
-out=$(mktemp -d)
-python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --write "$out/Batch.lean"
-python3 -S scripts/batchnorm.py examples/batchnorm/direct.json --verify "$out/Batch.lean"
-python3 -S scripts/batchnorm.py examples/batchnorm/cumulative.json
-python3 -S scripts/batchnorm.py examples/batchnorm/checkpoint.json  # exit 1
-```
-
-[The MiniAutodiff extension](MiniAutodiff/README.md#batchnorm) checks one CPU channel, one state update per logical batch, exact Q16 running buffers and strict half-tick output bounds. [Lean rebuilds every prefix](MiniAutodiff/BatchNorm.lean) from the initial state and ordered inputs. Both certificate options return 0 for agreement, 1 for a proved discrepancy and 2 for malformed input, a mismatched proof or a tool error. The offline tests also reject 99 single-field changes and accept 45 alternative ways to split the same batches.
 
 ## Check the evidence
 
